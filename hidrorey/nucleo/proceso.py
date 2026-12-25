@@ -14,7 +14,7 @@ from . import (Cancelado, ErrorHidroRey, control, dem, flujo, idioma, informe, p
                vector)
 from .idioma import tr
 
-VERSION = "0.3.0"
+VERSION = "0.3.1"
 NIVEL_MAX = 12
 CELDAS_AFLUENTE = 500       # área mínima por defecto de un afluente, en celdas del DEM
 CELDAS_UNIDAD = 100         # por debajo, la unidad se marca para revisar

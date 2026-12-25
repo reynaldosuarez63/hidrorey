@@ -80,7 +80,7 @@ class Subdividir(QgsProcessingAlgorithm):
         if ent is None:
             ent, dob = Qgis.ProcessingNumberParameterType.Integer, Qgis.ProcessingNumberParameterType.Double
         self.addParameter(QgsProcessingParameterFeatureSource(
-            self.CUENCAS, tv("Capa con la cuenca de partida"), [QgsProcessing.TypeVectorPolygon]))
+            self.CUENCAS, tv("Capa con la cuenca de partida"), [QgsProcessing.SourceType.TypeVectorPolygon]))
         self.addParameter(QgsProcessingParameterField(
             self.CAMPO, tv("Campo con el código Pfafstetter"), "NIVEL_5", self.CUENCAS))
         self.addParameter(QgsProcessingParameterString(
@@ -116,9 +116,9 @@ class Subdividir(QgsProcessingAlgorithm):
                                        [tv("Automático (SAGA si está instalado)"), "SAGA",
                                         tv("Motor interno")], defaultValue=0),
             QgsProcessingParameterFile(self.SAGA, tv("Carpeta de SAGA"),
-                                       QgsProcessingParameterFile.Folder, optional=True),
+                                       QgsProcessingParameterFile.Behavior.Folder, optional=True),
             QgsProcessingParameterFeatureSource(self.RIOS, tv("Ríos para quemar en el DEM"),
-                                                [QgsProcessing.TypeVectorLine], optional=True),
+                                                [QgsProcessing.SourceType.TypeVectorLine], optional=True),
             P(self.QUEMADO, tv("Profundidad del quemado, en metros"), dob, 20, False, 0),
             QgsProcessingParameterPoint(self.ENTRADA, tv("Punto de entrada del río principal"),
                                         optional=True)]
@@ -301,9 +301,8 @@ class Subdividir(QgsProcessingAlgorithm):
     @staticmethod
     def _saga_guardada(ajustes):
         """Última carpeta usada, o la configurada en el proveedor SAGA NextGen."""
-        for clave in (CLAVE_SAGA, "Processing/Configuration/SAGANG_FOLDER",
-                      "Processing/Configuration/SAGA_NG_FOLDER",
-                      "Processing/Configuration/SAGA_FOLDER"):
+        for clave in [CLAVE_SAGA] + ["Processing/Configuration/%s_FOLDER" % x
+                                     for x in ("SAGANG", "SAGA_NG", "SAGA")]:
             c = ajustes.value(clave, "") or ""
             if c and os.path.isfile(os.path.join(c, saga.EJECUTABLE)):
                 return c

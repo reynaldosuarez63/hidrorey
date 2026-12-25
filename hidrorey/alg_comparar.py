@@ -33,7 +33,7 @@ class Comparar(QgsProcessingAlgorithm):
                    "código coincide. La capa de HidroRey debe estar en metros (UTM), como la entrega."))
 
     def initAlgorithm(self, config=None):
-        pol = [QgsProcessing.TypeVectorPolygon]
+        pol = [QgsProcessing.SourceType.TypeVectorPolygon]
         self.addParameter(QgsProcessingParameterFeatureSource("PROPIAS", tv("Unidades de HidroRey"), pol))
         self.addParameter(QgsProcessingParameterField("CAMPO_P", tv("Campo del código"), "codigo", "PROPIAS"))
         self.addParameter(QgsProcessingParameterFeatureSource("REFERENCIA", tv("Unidades de referencia"), pol))

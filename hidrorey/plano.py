@@ -137,12 +137,6 @@ def _destacadas(capa, nivel, base):
     return []
 
 
-def _sobre_punto():
-    """En QGIS 4 hay dos «OverPoint» distintos; el que sirve es el de LabelPlacement."""
-    nuevo = getattr(Qgis, "LabelPlacement", None)
-    return nuevo.OverPoint if nuevo is not None else QgsPalLayerSettings.OverPoint
-
-
 def _capas_rotulos(crs, puntos, tam, archivo="", clave=""):
     """Dos capas: códigos dentro de su cuenca y códigos con línea guía.
 
@@ -191,11 +185,11 @@ def _capas_rotulos(crs, puntos, tam, archivo="", clave=""):
             t.setType(_tipo(QgsTextBackgroundSettings, "ShapeRectangle", "ShapeType"))
             t.setSizeType(_tipo(QgsTextBackgroundSettings, "SizeBuffer", "SizeType"))
             t.setSize(QSizeF(0.4, 0.1))
-            t.setSizeUnit(QgsUnitTypes.RenderMillimeters)
+            t.setSizeUnit(QgsUnitTypes.RenderUnit.RenderMillimeters)
             t.setFillColor(QColor("#ffffff"))
             t.setStrokeColor(QColor("#222222"))
             t.setStrokeWidth(0.12)
-            t.setStrokeWidthUnit(QgsUnitTypes.RenderMillimeters)
+            t.setStrokeWidthUnit(QgsUnitTypes.RenderUnit.RenderMillimeters)
             f.setBackground(t)
         else:
             t = QgsTextBufferSettings()
@@ -206,7 +200,7 @@ def _capas_rotulos(crs, puntos, tam, archivo="", clave=""):
         p = QgsPalLayerSettings()
         p.fieldName = "codigo"
         p.setFormat(f)
-        p.placement = _sobre_punto()
+        p.placement = Qgis.LabelPlacement.OverPoint
         p.displayAll = True
         p.obstacle = False
         if recuadro:
@@ -464,7 +458,7 @@ def _escala_y_datum(H, r, m, escala, px, y, W, h, k):
     H.lay.addLayoutItem(b)
     b.setStyle("Single Box")
     b.setLinkedMap(m)
-    b.setUnits(QgsUnitTypes.DistanceKilometers)
+    b.setUnits(QgsUnitTypes.DistanceUnit.DistanceKilometers)
     b.setUnitLabel("km")
     b.setNumberOfSegmentsLeft(1)
     b.setNumberOfSegments(2)

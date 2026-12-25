@@ -19,7 +19,7 @@ COLOR_REVISAR = "#d11f1f"
 NOMBRES = {"1": "intercuenca de la salida", "2": "1.er afluente", "3": "intercuenca",
            "4": "2.º afluente", "5": "intercuenca", "6": "3.er afluente", "7": "intercuenca",
            "8": "4.º afluente", "9": "cabecera"}
-MM = QgsUnitTypes.LayoutMillimeters
+MM = QgsUnitTypes.LayoutUnit.LayoutMillimeters
 ANCHO, ALTO = 420, 297
 MAX_ETIQUETAS = 120
 
