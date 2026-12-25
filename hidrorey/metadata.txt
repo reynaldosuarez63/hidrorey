@@ -1,0 +1,27 @@
+[general]
+name=HidroRey
+description=Divides river basins with the Pfafstetter method, codes them down to the level you choose and creates the maps.
+description[es]=Divide y codifica cuencas con el método Pfafstetter hasta el nivel que se elija, y crea los mapas.
+about=Starting from one coded basin (for example 46448) and an elevation model (DEM), HidroRey delineates and numbers its Pfafstetter units down to the chosen level. It writes by itself the maps (PDF and PNG), GeoPackage, Shapefile, KML, TIF, Excel table, QGIS project and a control report that explains every number. Window, reports, maps and manual are in English and Spanish. External dependencies: none are required. SAGA GIS is optional: if it is installed, it is used to fill depressions; otherwise an internal engine is used. If no DEM is given, Copernicus GLO-30 is downloaded, which needs an internet connection. The codes produced are a technical proposal, not an official coding. Created by Ing. Reynaldo Suarez Lima - Bolivia.
+about[es]=A partir de una cuenca con su código (por ejemplo 46448) y un modelo de elevación (DEM), HidroRey delimita y numera sus unidades Pfafstetter hasta el nivel elegido. Genera solo los mapas (PDF y PNG), GeoPackage, Shapefile, KML, TIF, Excel, proyecto de QGIS y un informe de control que explica cada número. Todo está en español e inglés. No necesita instalar nada más. SAGA GIS es opcional: si está instalado, rellena las depresiones; si no, trabaja un motor interno. Si no se da un DEM, se descarga Copernicus GLO-30 y hace falta internet. Los códigos generados son una propuesta técnica, no una codificación oficial. Creado por Ing. Reynaldo Suarez Lima - Bolivia.
+version=0.3.0
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+supportsQt6=True
+author=Ing. Reynaldo Suarez Lima - Bolivia
+email=reynaldosuarez63@gmail.com
+homepage=https://github.com/reynaldosuarez63/hidrorey
+repository=https://github.com/reynaldosuarez63/hidrorey
+tracker=https://github.com/reynaldosuarez63/hidrorey/issues
+category=Analysis
+icon=icono.svg
+changelog=0.3.0: English and Spanish; reports explain every number and name the basins that were not divided or should be reviewed, with annexes in plain words; those basins stand out on the maps; generic logos and empty names for each user to fill in; the maps in the QGZ project keep their codes.
+  0.2.3: maps of each basin joined in one PDF; control report and README in PDF.
+  0.2.2: fixes the Excel output and the maps in QGIS 4; map data and logos are chosen in the window.
+  0.2.1: one map for each basin with its nine sub-basins.
+  0.2.0: presentation maps by level, separate files for each basin, KML, TIF of codes.
+  0.1.0: first version.
+tags=hydrology,watershed,basins,pfafstetter,catchment,dem,saga,hidrologia,cuencas,bolivia
+experimental=False
+deprecated=False
+hasProcessingProvider=yes

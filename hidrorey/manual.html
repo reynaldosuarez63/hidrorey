@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Manual de HidroRey</title>
+<style>body{font:16px/1.55 'Segoe UI',Arial,sans-serif;color:#1c2b33;max-width:820px;margin:32px auto;padding:0 20px}h1{margin-bottom:0}h2{margin-top:34px;border-bottom:1px solid #cfd8dc;padding-bottom:4px}table{border-collapse:collapse;width:100%}th,td{padding:7px 10px;border-bottom:1px solid #e3e8ea;text-align:left;vertical-align:top}th{background:#eef3f5}pre{background:#eef3f5;padding:12px 16px}code{background:#eef3f5;padding:1px 4px}</style>
+<h1>Manual de HidroRey</h1><p>Versión 0.3.0. Creado por <b>Ing. Reynaldo Suarez Lima - Bolivia</b> · <a href="manual_en.html">English</a></p>
+<p>HidroRey toma una cuenca con su código Pfafstetter (por ejemplo, 46448) y un modelo de elevación, y la divide y numera hasta el nivel que usted elija.</p>
+<h2>Instalar</h2>
+<ol><li>En QGIS (3.28 o superior), abra <b>Complementos → Administrar e instalar complementos → Instalar a partir de ZIP</b>.</li>
+<li>Elija <code>hidrorey_0.3.0.zip</code> y pulse <b>Instalar complemento</b>. No descomprima el archivo. Si ya tenía una versión anterior, instale esta encima y reinicie QGIS.</li>
+<li>Aparecen el menú <b>Complementos → HidroRey</b> y un botón en la barra de herramientas.</li></ol>
+<p>SAGA es opcional. Si está instalado, HidroRey usa su herramienta Fill Sinks (Wang &amp; Liu). Si no lo encuentra solo, indique en los parámetros avanzados la carpeta donde está <code>saga_cmd.exe</code>; la recuerda para la próxima vez. Sin SAGA trabaja un motor interno, más lento.</p>
+<h2>Dividir una cuenca</h2>
+<ol><li>Cargue en QGIS la capa de cuencas de nivel 5 y, si lo tiene, su DEM.</li>
+<li>Pulse el botón de HidroRey.</li>
+<li>Elija la capa, el campo del código (<code>NIVEL_5</code>) y escriba el código: <code>46448</code>. También puede dejar el código vacío y seleccionar la cuenca en el mapa.</li>
+<li>Elija el <b>nivel final</b>: 6, 7, 8, 9, 10, hasta 12.</li>
+<li>Elija el DEM. Si lo deja vacío, se descarga Copernicus GLO-30.</li>
+<li>Revise los datos que empiezan con <b>Mapa:</b> título, nombre de la cuenca, universidad, carrera, elaborado por, referencia y los dos logos. Para cambiar un logo pulse <b>…</b> y elija su imagen (PNG, JPG o SVG); si deja el campo vacío, el mapa sale sin ese logo. La primera vez salen dos logos de muestra que dicen «Tu logo aquí»: cámbielos por los suyos. Todo queda guardado para la próxima vez, menos el nombre de la cuenca.</li>
+<li>Elija el <b>idioma de los resultados</b>: español o inglés. Cambia los informes, los mapas y los nombres de carpetas y archivos. La ventana sale en el idioma de QGIS; para cambiarlo, use <b>Complementos → HidroRey → Idioma / Language</b>.</li>
+<li>Elija la carpeta de salida y pulse <b>Ejecutar</b>. HidroRey crea solo todos los mapas y archivos; no hay que exportar nada a mano.</li></ol>
+<p>Al final dibuja los mapas, uno por cada cuenca. Durante ese rato, que puede ser de unos minutos, QGIS puede no responder: espere, no lo cierre. Cuando todo está hecho sale una ventana que dice <b>FINALIZADO</b>, con un botón para abrir la carpeta.</p>
+<p>Si repite una corrida en la misma carpeta, los resultados anteriores de esa cuenca se reemplazan.</p>
+<h2>Parámetros avanzados</h2>
+<table><tr><th>Parámetro</th><th>Para qué sirve</th></tr>
+<tr><td>Límite de la cuenca de partida</td><td>«Respetar el polígono» hace que las unidades cubran exactamente la cuenca oficial. «Calcularlo con el DEM» usa la divisoria que sale del relieve.</td></tr>
+<tr><td>Área mínima de un afluente</td><td>Afluentes más pequeños no se consideran. Con 0 se usan 500 celdas del DEM, que son 0,45 km² con celdas de 30 m. Un valor menor permite llegar a más niveles, pero con límites menos confiables.</td></tr>
+<tr><td>Ríos para quemar</td><td>Útil en zonas planas, donde el DEM no muestra por dónde corre el agua.</td></tr>
+<tr><td>Punto de entrada</td><td>Necesario si la cuenca de partida es una intercuenca (código terminado en 1, 3, 5 o 7): marque por dónde entra el río principal.</td></tr></table>
+<h2>Cómo numera</h2>
+<p>Sigue el río principal desde la salida hacia arriba, por la rama con mayor área de aporte. Los 4 afluentes de mayor área reciben 2, 4, 6 y 8, de abajo hacia arriba. Lo que queda entre ellos recibe 1, 3, 5 y 7. La parte alta recibe 9.</p>
+<pre>  naciente
+     9
+     |---- 8
+     7
+     |---- 6
+     5
+     |---- 4
+     3
+     |---- 2
+     1
+  salida</pre>
+<p>Si dos afluentes llegan al mismo punto del río, solo el mayor puede ser elegido, para que siempre haya nueve unidades.</p>
+<h2>Hasta qué nivel llegar</h2>
+<p>Una unidad solo se divide si tiene al menos 4 afluentes con el área mínima. Si no los tiene, se queda en su nivel, con su código corto, y las demás siguen. Por eso los niveles altos no se completan en toda la cuenca. El informe da el porcentaje de área que alcanzó cada nivel y nombra, con su motivo, cada unidad que no se dividió. En el mapa de ese nivel van en <b>morado</b>. Las que conviene revisar llevan el <b>borde rojo</b>; no son errores, y el informe dice por qué y qué hacer.</p>
+<h2>Qué entrega</h2>
+<p>En cada corrida crea una carpeta <code>HidroRey_46448</code> con todo esto. El archivo <code>LEEME.pdf</code> es la constancia de la corrida, lista para imprimir: datos usados, cuencas generadas y qué es cada archivo.</p>
+<table><tr><th>Archivo</th><th>Qué es</th></tr>
+<tr><td>06_Mapas</td><td>Un mapa por nivel en PDF (para imprimir) y PNG (para pegar en Word), con coordenadas, leyenda, escala, norte y ubicación. Además, un mapa de cada cuenca dividida con sus 9 subcuencas (por ejemplo, cada una de nivel 6 con sus 9 de nivel 7), en la carpeta <code>Cuencas_nivel_6_con_sus_subcuencas_nivel_7</code>: todos unidos en un solo PDF, y sueltos en PNG.</td></tr>
+<tr><td>HidroRey_46448.qgz</td><td>Proyecto de QGIS con las capas pintadas y los mapas listos para editar en <b>Proyecto → Composiciones</b>.</td></tr>
+<tr><td>HidroRey_46448.gpkg</td><td>Todas las capas en un solo archivo, con la tabla <code>decisiones</code> (área de los 5 mayores afluentes en cada división).</td></tr>
+<tr><td>HidroRey_46448.xlsx</td><td>Tabla de Excel, una hoja por nivel.</td></tr>
+<tr><td>01_DEM</td><td>TIF de alturas de toda la cuenca: el recortado y el rellenado.</td></tr>
+<tr><td>02_Hidrologia</td><td>TIF de dirección y acumulación del agua, y un TIF por nivel con el código en cada celda.</td></tr>
+<tr><td>03_Exportar</td><td><b>Todas las cuencas juntas</b>, un archivo por nivel, y los ríos y salidas. En Shapefile y en KML para Google Earth.</td></tr>
+<tr><td>04_Cuencas_por_separado</td><td><b>Una carpeta por cada cuenca</b>, con su código como nombre: Shapefile y KML de su límite, Shapefile de sus ríos, su DEM en TIF y su mapa en PDF y PNG. Se hace en niveles de hasta 1000 cuencas; los mapas individuales, en niveles de hasta 100. Se puede apagar en la ventana si solo las quiere juntas.</td></tr>
+<tr><td>05_Control_calidad</td><td>Informe de control en PDF para imprimir y en HTML, y parámetros de la corrida.</td></tr></table>
+<p>En el campo <code>estado_revision</code>, «bien» significa sin observaciones; «por revisar», que conviene mirar la cuenca en el mapa (el motivo está escrito al lado); y «no se dividió», que se quedó en ese nivel. Los Anexos de <code>LEEME.pdf</code> explican cada estado, cada motivo y cada columna.</p>
+<h2>Comparar con otra delimitación</h2>
+<p>En <b>Complementos → HidroRey → Comparar con una referencia</b>, elija una capa de HidroRey y la de referencia del mismo nivel. Entrega el IoU (área común entre área total: 1 es coincidencia perfecta), la diferencia de área y los códigos, y avisa si la referencia está numerada al revés.</p>
+<h2>Límites</h2>
+<ul><li>No divide cuencas endorreicas (código terminado en 0), donde el agua no sale.</li>
+<li>En llanuras el resultado depende mucho del DEM. Conviene quemar los ríos y revisar los límites.</li>
+<li>Los códigos generados son una propuesta técnica, no una codificación oficial.</li></ul>
+<p>Licencia GPL, versión 2 o posterior. Contacto: reynaldosuarez63@gmail.com</p></html>
